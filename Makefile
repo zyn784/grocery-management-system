@@ -17,17 +17,17 @@ SRCS = main.cpp \
        Department.cpp \
        CSVHandler.cpp \
        Cart.cpp \
-       Interface.cpp \ 
-       ManagerInterface.cpp \ 
-       CustomerInterface.cpp \
+       Interface.cpp \
+       ManagerInterface.cpp \
+       CustomerInterface.cpp
 
 #Converts all .cpp files into .o files
-OBJS = $(SRCS:.cpp = .o)
+OBJS = $(SRCS:.cpp=.o)
 
 # This is the Default Target
 all: $(TARGET)
 $(TARGET): $(OBJS)
-    $(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJS)
+       $(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJS)
 
 %.o: %.cpp
        $(CXX) $(CXXFLAGS) -c $< -o $@
