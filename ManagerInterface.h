@@ -8,5 +8,14 @@
 class ManagerInterface : public Interface
 {
 public:
-    void run() override;
-}
+    void run() override; //main menu loop
+
+private:
+    void showMenu() const;          //Displays main menu options
+    void listDepartments() const;   //Print list of departments
+    void addDepartment();           //Ask for a new department name and add it
+    void addItemToDepartment();
+    void saveChanges() const;
+};
+
+#endif
