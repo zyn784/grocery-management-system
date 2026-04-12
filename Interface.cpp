@@ -13,16 +13,16 @@ int Interface::getValidInt(const char* prompt, int min, int max) const{
   while (true){
     cout << prompt;
     if (cin >> value){
-      cin.ignore(numeric_limits<streamsize>max(), '\n');
-      if (value   >= min && value <= max) {
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
+      if (value >= min && value <= max) {
         return value;
       }  
     }
     else{
       cin.clear();
-      cin.ignore(numeric_limits<streamsize>max(), '\n');
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
-    cout << " [!] Invalid input. Please enter a number between " << min "and " << max << ".\n";
+    cout << " [!] Invalid input. Please enter a number between " << min <<  "and " << max << ".\n";
   }
 }
 //This reads a positive double
