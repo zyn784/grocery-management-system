@@ -3,7 +3,7 @@
 
 class Interface {
 public:
-      //Interface destructor
+      //Virtual destructor for cleanup of derived classes
       virtual ~Interface() {}
       virtual void run() = 0;
 
