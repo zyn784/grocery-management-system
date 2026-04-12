@@ -27,11 +27,13 @@ OBJS = $(SRCS:.cpp=.o)
 # This is the Default Target
 all: $(TARGET)
 $(TARGET): $(OBJS)
-       $(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJS)
+	$(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJS)
 
 %.o: %.cpp
-       $(CXX) $(CXXFLAGS) -c $< -o $@
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
 run: all
-       ./$(TARGET)
+	./$(TARGET)
+
 clean:
-       rm -f $(OBJS) $(TARGET)
+	rm -f $(OBJS) $(TARGET)
