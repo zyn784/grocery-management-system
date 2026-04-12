@@ -4,14 +4,14 @@
 #include <cstring>
 using namespace std;
 
-Cart::Cart(); {
+Cart::Cart() {
   cartItems = nullptr;
   quantities = nullptr;
   totalCount = 0;
   totalCost = 0.0;
 }
 
-Cart::~Cart();{
+Cart::~Cart() {
   delete[] cartItems;
   delete[] quantities;
   cartItems = nullptr;
