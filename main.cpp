@@ -9,7 +9,7 @@ using namespace std;
 
 Department* StoreDepartments = nullptr;
 int TotalDepartments = 0;
-const char* csvFile = "store_data.csv"
+const char* csvFile = "store_data.csv";
 
 int main(){
   //This loads the existing data from CSV
