@@ -19,7 +19,7 @@ Cart::~Cart() {
 }
 
 //This adds product to cart if it already exists increases quantity
-void Cart::addItems(const Product& product, int qty){
+void Cart::addItem(const Product& product, int qty){
 
   for (int i = 0; i < totalCount; i++){
     if (strcmp(cartItems[i].getName(), product.getName()) == 0) {
