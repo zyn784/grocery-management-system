@@ -24,10 +24,12 @@ void CustomerInterface::run() {
     showMainMenu();
     int choice = getValidInt("  Enter your choice [1, 2, 3]: ", 1, 3);
 
-    switch (choice) {
-      case 1: showCartMenu();      break;
-      case 2: browseDepartments(); break;
-      case 3: active = false;      break; 
+    if (choice == 1) {
+      showCartMenu();
+    } else if (choice == 2) {
+      browseDepartments();
+    } else if (choice == 3) {
+      active = false;
     }
   }
 }
@@ -54,20 +56,16 @@ void CustomerInterface::showCartMenu() {
 
     int choice = getValidInt("  Enter your choice [1, 2, 3]: ", 1, 3);
 
-    switch (choice) {
-      case 1:
-        showCartItems();
-        break;
-      case 2:
-        checkout();
-        if(cart.getTotalCount() == 0) {
-          // cart was just cleared - go back to main menu
-          inCart = false;
-        }
-        break;
-      case 3:
+    if (choice == 1) {
+      showCartItems();
+    } else if (choice == 2) {
+      checkout();
+      if (cart.getTotalCount() == 0) {
+        // cart was just cleared - go back to main menu
         inCart = false;
-        break;
+      }
+    } else if (choice == 3) {
+      incart = false;
     }
   }
 }
