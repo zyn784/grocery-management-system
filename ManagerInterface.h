@@ -14,8 +14,8 @@ public:
     void run() override; //main menu loop
 
 private:
-    Department*& departments;
-    int& totalDepts;
+    Department*& departments;    //Allows reassignment
+    int& totalDepts;             //modifications reflect in main
     const char* CSVFile;
 
     void showMenu() const;          //Displays main menu options
