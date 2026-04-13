@@ -7,7 +7,7 @@
 // Read CSV file into the global StoreDepartment array
 // Returns true on  success, false if file doesnt exist
 
-bool loadCVS(const char* filename);
+bool loadCSV(const char* filename);
 
 // writes current global storedepartment array to CSV file
 // return true on success.
