@@ -3,7 +3,7 @@
 
 // Product.h
 // Represent a single item in the grocery store
-Class Product {
+class Product {
   private: 
       char name[100];
       double price;
