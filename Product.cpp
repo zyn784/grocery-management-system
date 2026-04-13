@@ -12,7 +12,7 @@ Product::Product() {
 }
 
 // Parameterized constructor
-Product::Product(cont char* n , double p, int q) {
+Product::Product(const char* n , double p, int q) {
    strncpy(name, n , 99);
    name[99] = '\0';
   price = p;
@@ -38,7 +38,7 @@ Product& Product::operator=(const Product& other){
     price = other.price;
     quantity = other.quantity;
   }
-  return *this
+  return *this;
 }
 
 // Getters
