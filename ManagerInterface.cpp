@@ -37,20 +37,21 @@ void ManagerInterface::run()
 
 void ManagerInterface::showMenu() const
 {
-    cout << "----------------------" << endl;
-    cout << "Manager Menu: " << endl;
+    cout << "==============================" << endl;
+    cout << "    Manager Menu: " << endl;
+    cout << "==============================" << endl;
     cout << "1. List Departments" << endl;
     cout << "2. Add Departments" << endl;
     cout << "3. Add Item to Departments" << endl;
     cout << "4. Save Changes" << endl;
     cout << "5. Exit" << endl;
-    cout << "----------------------" << endl;
+    cout << "------------------------------" << endl;
 }
 
 //First option
 void ManagerInterface::listDepartments() const
 {
-    cout << "Departments: " << endl;
+    cout << "  -- Departments --" << endl;
     Interface::listDepartments();
 }
 
@@ -68,7 +69,7 @@ void ManagerInterface::addDepartment()
     departments = newArray;
     totalDepts++;
 
-    cout << "Department added successfully." << endl;
+    cout << "  Department added successfully." << endl;
 }
 
 //Third option
@@ -80,14 +81,14 @@ void ManagerInterface::addItemToDepartment()
         return;
     }
     
-    cout << "Select a department: " << endl;
+    cout << "   --Select a department--  " << endl;
     Interface::listDepartments();
     int deptChoice = getValidInt("Enter department number (0 to go back): ", 0, totalDepts);
     if (deptChoice == 0)
         return;
     
     int deptIndex = deptChoice - 1;
-    cout << "Items in " << departments[deptIndex].getName() << endl;
+    cout << "  --Items in " << departments[deptIndex].getName() << endl;
     int count = departments[deptIndex].getTotalItems();
     if (count == 0)
         cout << "No items yet." << endl;
