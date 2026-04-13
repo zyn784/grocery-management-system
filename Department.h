@@ -29,7 +29,7 @@ class Department{
    int getTotalItems() const;
 
 // Return a reference 
-   Product& getItem(int index);
+   const Product& getItem(int index) const;
 
 // mutators
    void setName(const char* name);
