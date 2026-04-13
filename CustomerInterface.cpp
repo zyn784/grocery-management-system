@@ -65,7 +65,7 @@ void CustomerInterface::showCartMenu() {
         inCart = false;
       }
     } else if (choice == 3) {
-      incart = false;
+      inCart = false;
     }
   }
 }
