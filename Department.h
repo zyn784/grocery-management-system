@@ -28,7 +28,8 @@ class Department{
    const char* getName() const;
    int getTotalItems() const;
 
-// Return a reference 
+// Return a reference
+   Product& getItem(int index);
    const Product& getItem(int index) const;
 
 // mutators
