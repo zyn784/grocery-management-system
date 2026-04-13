@@ -51,7 +51,7 @@ int main(){
       ui = new CustomerInterface();
     }
     else if (choice == 2) {
-      ui = new new ManagerInterface(StoreDepartments, TotalDepartments, csvFile);
+      ui = new ManagerInterface(StoreDepartments, TotalDepartments, csvFile);
     }
     else{
       running = false;
