@@ -7,7 +7,7 @@
 // Member 4 owns this file.
 
 #include "Interface.h"
-#include "cart.h"
+#include "Cart.h"
 
 class CustomerInterface : public Interface {
 public:
