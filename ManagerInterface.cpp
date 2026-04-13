@@ -1,6 +1,6 @@
 #include "ManagerInterface.h"
 #include "Department.h"
-#include "Prodcut.h"
+#include "Product.h"
 #include "CSVHandler.h"
 #include <iostream>
 
@@ -8,11 +8,9 @@
 
 using namespace std;
 
-
-
+//Binds all three references so every member function can use departments, totalDepts, CSVFile.
 ManagerInterface::ManagerInterface(Department*& depts, int& total, const char* file)
-    : departments(depts), totalDepts(total), CSVFile(file)
-{
+    : departments(depts), totalDepts(total), CSVFile(file){
 }
 
 void ManagerInterface::run()
@@ -25,7 +23,7 @@ void ManagerInterface::run()
         if (choice == 1)
             listDepartments();
         else if (choice == 2)
-            addDepartments();
+            addDepartment();
         else if (choice == 3)
             addItemToDepartment();
         else if (choice == 4)
@@ -39,7 +37,7 @@ void ManagerInterface::run()
 
 void ManagerInterface::showMenu() const
 {
-    cout << "----------------------" << ednl;
+    cout << "----------------------" << endl;
     cout << "Manager Menu: " << endl;
     cout << "1. List Departments" << endl;
     cout << "2. Add Departments" << endl;
@@ -83,13 +81,13 @@ void ManagerInterface::addItemToDepartment()
     }
     
     cout << "Select a department: " << endl;
-    Interface::listDepartment();
+    Interface::listDepartments();
     int deptChoice = getValidInt("Enter department number (0 to go back): ", 0, totalDepts);
     if (deptChoice == 0)
         return;
     
     int deptIndex = deptChoice - 1;
-    cout << "Items in " << departments[departIndex].getName() << endl;
+    cout << "Items in " << departments[deptIndex].getName() << endl;
     int count = departments[deptIndex].getTotalItems();
     if (count == 0)
         cout << "No items yet." << endl;
@@ -98,14 +96,14 @@ void ManagerInterface::addItemToDepartment()
     {
         for (int i = 0; i < count; i++)
         {
-            const Products& p = departments[deptIndex].getItem(i);
+            const Product& p = departments[deptIndex].getItem(i);
             cout << " " << (i + 1) << "." << p.getName() << " $" << p.getPrice() << " Quantity: " << p.getQuantity() << endl;
         }
     }
 
     char itemName[100];
     getValidString("Enter item name: ", itemName, 100);
-    double price = getvalidDouble("Enter item price: $");
+    double price = getValidDouble("Enter item price: $");
     int qty = (int)getValidInt("Enter Item quantity: ", 1, 1000000);
     
     Product newProduct(itemName, price, qty);
