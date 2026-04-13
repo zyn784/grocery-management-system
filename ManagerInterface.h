@@ -8,9 +8,16 @@
 class ManagerInterface : public Interface
 {
 public:
+    /*Constructor receives the shared globals by reference so this class can read and modify them.
+    Department*& is a reference-to-pointer so addDepartment() can reassign StoreDepartments in main.cpp*/
+    ManagerInterface(Department*& depts, int& total, const char* file);
     void run() override; //main menu loop
 
 private:
+    Department*& departments;
+    int& totalDepts;
+    const char* CSVFile;
+
     void showMenu() const;          //Displays main menu options
     void listDepartments() const;   //Print list of departments
     void addDepartment();           //Ask for a new department name and add it
